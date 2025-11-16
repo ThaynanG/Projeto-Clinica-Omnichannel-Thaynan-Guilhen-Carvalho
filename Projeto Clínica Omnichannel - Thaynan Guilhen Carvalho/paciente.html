@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Painel do Paciente</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container mt-5 fade-in">
+        <h1>Painel do Paciente</h1>
+        <div class="row">
+            <div class="col-md-6">
+                <h3>Enviar Mensagem</h3>
+                <form id="messageForm">
+                    <div class="mb-3">
+                        <label for="channel" class="form-label">Canal</label>
+                        <select class="form-select" id="channel" required>
+                            <option value="WhatsApp">WhatsApp</option>
+                            <option value="E-mail">E-mail</option>
+                            <option value="Instagram">Instagram</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="message" class="form-label">Mensagem</label>
+                        <textarea class="form-control" id="message" rows="3" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-success">Enviar</button>
+                </form>
+            </div>
+            <div class="col-md-6">
+                <h3>Histórico de Conversas</h3>
+                <ul id="history" class="list-group"></ul>
+                <h4>Lembretes</h4>
+                <p id="reminders">Nenhum lembrete ativo.</p>
+            </div>
+        </div>
+        <a href="login.html" class="btn btn-secondary mt-3">Logout</a>
+    </div>
+    <script>
+        function loadHistory() {
+            fetch('api/get_messages.php')
+                .then(response => response.json())
+                .then(messages => {
+                    const history = document.getElementById('history');
+                    history.innerHTML = '';
+                    messages.forEach(msg => {
+                        const li = document.createElement('li');
+                        li.className = 'list-group-item';
+                        li.textContent = `${msg.channel}: ${msg.text} (Status: ${msg.status}) - ${msg.timestamp}`;
+                        history.appendChild(li);
+                    });
+                });
+        }
+        document.getElementById('messageForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const data = {
+                channel: document.getElementById('channel').value,
+                text: document.getElementById('message').value
+            };
+
+            fetch('api/send_message.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            })
+                .then(response => response.json())
+                .then(result => {
+                    if (result.success) {
+                        loadHistory();
+                        document.getElementById('messageForm').reset();
+                        showNotification('Mensagem enviada!');
+                    } else {
+                        alert(result.message);
+                    }
+                });
+        });
+        loadHistory();
+
+        function showNotification(message) {
+            const notif = document.createElement('div');
+            notif.className = 'notification';
+            notif.textContent = message;
+            document.body.appendChild(notif);
+            setTimeout(() => notif.remove(), 3000);
+        }
+    </script>
+</body>
+</html>

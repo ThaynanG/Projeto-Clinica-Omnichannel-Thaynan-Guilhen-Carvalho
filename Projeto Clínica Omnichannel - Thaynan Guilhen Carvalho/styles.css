@@ -1,0 +1,105 @@
+/* Tema médico: Azul calmo e branco para confiança */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+    color: #333;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Cabeçalhos */
+h1, h3 {
+    color: #1976d2;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* Cards */
+.card {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+    }
+
+.card-body {
+    padding: 30px;
+}
+
+/* Formulários */
+.form-label {
+    font-weight: 500;
+    color: #424242;
+}
+
+.form-control, .form-select {
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    padding: 12px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+    .form-control:focus, .form-select:focus {
+        border-color: #1976d2;
+        box-shadow: 0 0 10px rgba(25, 118, 210, 0.3);
+    }
+
+/* Botões */
+.btn {
+    border-radius: 25px;
+    padding: 12px 30px;
+    font-weight: 500;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-primary {
+    background: linear-gradient(45deg, #1976d2, #42a5f5);
+    border: none;
+}
+
+    .btn-primary:hover {
+        background: linear-gradient(45deg, #1565c0, #1976d2);
+        transform: scale(1.05);
+    }
+
+.btn-success {
+    background: linear-gradient(45deg, #388e3c, #4caf50);
+    border: none;
+}
+
+    .btn-success:hover {
+        background: linear-gradient(45deg, #2e7d32, #388e3c);
+        transform: scale(1.05);
+    }
+
+.btn-secondary {
+    background: #757575;
+    border: none;
+}
+
+    .btn-secondary:hover {
+        background: #616161;
+        transform: scale(1.05);
+    }
+
+.btn-danger {
+    background: linear-gradient(45deg, #d32f2f, #f44336);
+    border: none;
+}
+
+    .btn-danger:hover {
+        background: linear-gradient(45deg, #b71c1c, #d32f2f);
+        transform: scale(1.05);
