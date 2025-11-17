@@ -1,13 +1,9 @@
 <?php
 $host = 'localhost';
-$db = 'omnichannel_db';
-$user = 'root';  // Usuário padrão do XAMPP
-$pass = '';      // Senha padrão (vazia)
-
-try {
-    $pdo = new PDO("mysql:host=$host;dbname=$db;charset=utf8", $user, $pass);
-    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-} catch (PDOException $e) {
-    die("Erro na conexão: " . $e->getMessage());
-}
+$dbname = 'omnichannel_db';  // Atualizado para o nome fornecido
+$user = 'root';
+$pass = '';  // Senha padrão do XAMPP
+$dsn = "mysql:host=$host;dbname=$dbname;charset=utf8";
+$pdo = new PDO($dsn, $user, $pass);
+$pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 ?>

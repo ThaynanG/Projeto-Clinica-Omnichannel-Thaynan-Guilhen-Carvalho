@@ -75,15 +75,26 @@
                     }
                 });
         });
-        loadHistory();
-
-        function showNotification(message) {
-            const notif = document.createElement('div');
-            notif.className = 'notification';
-            notif.textContent = message;
-            document.body.appendChild(notif);
-            setTimeout(() => notif.remove(), 3000);
-        }
+            function loadHistory() {
+                fetch('api/get_messages.php')
+                    .then(response => response.json())
+                    .then(messages => {
+                        const history = document.getElementById('history');
+                        history.innerHTML = '';
+                        messages.forEach(msg => {
+                            const li = document.createElement('li');
+                            li.className = 'list-group-item';
+                            let content = `${msg.channel}: ${msg.text} (Status: ${msg.status}) - ${msg.timestamp}`;
+                            if (msg.response) {
+                                content += `<br><strong>Resposta do Atendente:</strong> ${msg.response}`;
+                            }
+                            li.innerHTML = content;
+                            history.appendChild(li);
+                        });
+                    });
+}
+           
+        
     </script>
 </body>
 </html>
